@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nrusinh Seva Pratishthan Parbhani | Skill Development &amp; Rural Empowerment NGO</title>
+  <meta name="description" content="Official website of Nrusinh Seva Pratishthan Parbhani (Reg. Parbhani/0000068/2025). Empowering rural youth, women, and farmers across Maharashtra." />
+  <link rel="icon" type="image/jpeg" href="./image_54cec4.jpg" />
+  <meta property="og:title" content="Nrusinh Seva Pratishthan Parbhani | Skill Development &amp; Rural Empowerment NGO" />
+  <meta property="og:description" content="Official website of Nrusinh Seva Pratishthan Parbhani (Reg. Parbhani/0000068/2025). Empowering rural youth, women, and farmers across Maharashtra." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./image_54cec4.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1B4D3E',
+              greenDark: '#143A2E',
+              amber: '#E67E22',
+              amberDark: '#D35400',
+              gold: '#F59E0B',
+              navy: '#1B365D',
+              ink: '#334155',
+              surface: '#F9FAFB',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans Devanagari"', 'sans-serif'],
+            marathi: ['"Noto Sans Devanagari"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Base typography & accessibility */
+    html {
+      scroll-padding-top: 5rem;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      color: #334155;
+      background-color: #F9FAFB;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    html[lang="mr"] body {
+      line-height: 1.85;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ken Burns zoom for active hero slide */
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-slide.active .hero-bg {
+      animation: kenBurns 6s ease-out forwards;
+    }
+
+    /* Desktop dropdown reveal */
+    .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Subtle WhatsApp pulse */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(27, 77, 62, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(27, 77, 62, 0); }
+    }
+    .whatsapp-pulse {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-slide.active .hero-bg {
+        animation: none;
+      }
+      .whatsapp-pulse {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-amber/20 selection:text-brand-green">
+
+  <!-- Top 3px Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-brand-amber z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- =========================================================
+       A. STICKY TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Left: Logo + Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-full bg-white p-1 border border-slate-200 shadow-sm overflow-hidden shrink-0">
+            <img src="./image_54cec4.jpg" alt="Nrusinh Seva Pratishthan Parbhani Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="leading-tight">
+            <span class="block font-heading font-extrabold text-brand-navy text-base sm:text-lg tracking-tight group-hover:text-brand-green transition-colors" data-i18n="brand_name">Nrusinh Seva Pratishthan</span>
+            <span class="block text-xs font-semibold text-brand-amber uppercase tracking-wider" data-i18n="brand_city">Parbhani</span>
+          </div>
+        </a>
+
+        <!-- Center: Desktop Navigation Links with Dropdowns -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700" aria-label="Main Navigation">
+          <!-- About Us -->
+          <div class="relative nav-dropdown">
+            <a href="#about" class="flex items-center gap-1 py-2 hover:text-brand-green transition-colors">
+              <span data-i18n="nav_about">About Us</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 stroke-[1.5]"></i>
+            </a>
+            <div class="nav-dropdown-menu absolute left-0 top-full w-52 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2">
+              <a href="#about" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_our_story">Our Story</a>
+              <a href="#vision" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_vision">Vision &amp; Mission</a>
+              <a href="#governance" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_governance">Governance</a>
+              <a href="#governance" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_compliance">Compliance</a>
+            </div>
+          </div>
+
+          <!-- Programs -->
+          <div class="relative nav-dropdown">
+            <a href="#programs" class="flex items-center gap-1 py-2 hover:text-brand-green transition-colors">
+              <span data-i18n="nav_programs">Programs</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 stroke-[1.5]"></i>
+            </a>
+            <div class="nav-dropdown-menu absolute left-0 top-full w-64 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2">
+              <a href="#programs" onclick="filterPrograms('Skill & Youth')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_prog_women">Women's Skilling</a>
+              <a href="#programs" onclick="filterPrograms('Education')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_prog_digital">Digital Literacy</a>
+              <a href="#programs" onclick="filterPrograms('Skill & Youth')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_prog_youth">Youth &amp; Defense</a>
+              <a href="#programs" onclick="filterPrograms('Agriculture')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_prog_agri">Agriculture &amp; Environment</a>
+              <a href="#programs" onclick="filterPrograms('Health & Relief')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_prog_health">Health &amp; Relief</a>
+            </div>
+          </div>
+
+          <!-- Get Involved -->
+          <div class="relative nav-dropdown">
+            <a href="#contact" class="flex items-center gap-1 py-2 hover:text-brand-green transition-colors">
+              <span data-i18n="nav_involved">Get Involved</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 stroke-[1.5]"></i>
+            </a>
+            <div class="nav-dropdown-menu absolute left-0 top-full w-52 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2">
+              <a href="#contact" onclick="preselectInquiry('CSR Partnership')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_csr">Partner for CSR</a>
+              <a href="#contact" onclick="preselectInquiry('Volunteer')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_volunteer">Volunteer</a>
+              <a href="#contact" onclick="preselectInquiry('Donation')" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_donate_link">Donate</a>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div class="relative nav-dropdown">
+            <a href="#stories" class="flex items-center gap-1 py-2 hover:text-brand-green transition-colors">
+              <span data-i18n="nav_resources">Resources</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 stroke-[1.5]"></i>
+            </a>
+            <div class="nav-dropdown-menu absolute left-0 top-full w-56 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2">
+              <a href="#stories" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_stories">Stories of Change</a>
+              <a href="#media" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_media">Media &amp; Press</a>
+              <a href="#roadmap" class="block px-4 py-2 hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_roadmap">2026–2029 Roadmap</a>
+            </div>
+          </div>
+
+          <a href="#contact" class="py-2 hover:text-brand-green transition-colors" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Right: Language Toggle + DONATE + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-brand-navy transition-colors" aria-label="Switch Language">
+            <span id="lang-en-pill" class="text-brand-green">EN</span>
+            <span class="text-slate-400">/</span>
+            <span id="lang-mr-pill" class="text-slate-500 font-marathi">मराठी</span>
+          </button>
+
+          <button type="button" onclick="openDonateModal()" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white text-xs font-extrabold tracking-wider uppercase shadow-sm hover:shadow-md transition-all">
+            <i data-lucide="heart-handshake" class="w-4 h-4 stroke-[1.75]"></i>
+            <span data-i18n="btn_donate">DONATE</span>
+          </button>
+
+          <button id="mobile-menu-btn" onclick="openMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Open Menu">
+            <i data-lucide="menu" class="w-6 h-6 stroke-[1.75]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeMobileMenu()"></div>
+    <div class="fixed right-0 top-0 bottom-0 w-80 max-w-full bg-white shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <img src="./image_54cec4.jpg" alt="Logo" class="w-10 h-10 rounded-full object-contain border border-slate-200" />
+            <span class="font-heading font-bold text-brand-navy text-sm" data-i18n="brand_name">Nrusinh Seva Pratishthan</span>
+          </div>
+          <button onclick="closeMobileMenu()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close Menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-2 text-sm font-semibold text-slate-700">
+          <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_about">About Us</a>
+          <a href="#vision" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_vision">Vision &amp; Mission</a>
+          <a href="#programs" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_programs">Programs</a>
+          <a href="#reach" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="reach_title">Reach 2025–26</a>
+          <a href="#stories" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_stories">Stories of Change</a>
+          <a href="#governance" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_governance">Governance &amp; Compliance</a>
+          <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-brand-surface hover:text-brand-green" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 space-y-3">
+        <button type="button" onclick="closeMobileMenu(); openDonateModal();" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-brand-amber text-white font-extrabold text-sm uppercase tracking-wide shadow-md">
+          <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+          <span data-i18n="btn_donate">DONATE</span>
+        </button>
+        <p class="text-xs text-center text-slate-500">Parbhani, Maharashtra • +91 9673330044</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="overflow-x-hidden">
+    <!-- =========================================================
+         B. FULL-WIDTH HERO CAROUSEL (3 SLIDES)
+         ========================================================= -->
+    <section id="hero-carousel" class="relative w-full h-[540px] sm:h-[600px] lg:h-[640px] overflow-hidden bg-brand-greenDark" aria-label="Featured Initiatives">
+      <!-- Slide 1 -->
+      <div class="hero-slide active absolute inset-0 transition-opacity duration-700 opacity-100 z-10">
+        <img src="./images/hero-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?auto=format&fit=crop&w=1800&q=80'" alt="Rural women skill training in tailoring and handicrafts" class="hero-bg absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-900/30"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div class="max-w-2xl text-white space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-amber/90 text-white text-xs font-bold uppercase tracking-wider" data-i18n="hero1_badge">Women Skill Enhancement</span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-i18n="hero1_title">Empowering Rural Women for Self-Reliance</h1>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed" data-i18n="hero1_sub">Equipping women across Parbhani with tailoring, garment construction, handicrafts, and Self-Help Group (SHG) micro-entrepreneurship.</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#programs" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm transition-all shadow-lg">
+                <span data-i18n="cta_read_more">Read More</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" onclick="preselectInquiry('CSR Partnership')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition-all">
+                <span data-i18n="cta_partner">Partner With Us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0">
+        <img src="./images/hero-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80'" alt="Digital literacy and youth career guidance in rural Parbhani" class="hero-bg absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-900/30"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div class="max-w-2xl text-white space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-green text-white text-xs font-bold uppercase tracking-wider border border-white/20" data-i18n="hero2_badge">Digital Literacy &amp; Youth Skilling</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-i18n="hero2_title">Bridging the Digital Divide in Parbhani</h2>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed" data-i18n="hero2_sub">Rural girls' computer labs, digital financial literacy, and MPSC/UPSC &amp; defense pre-recruitment guidance for ambitious youth.</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#programs" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm transition-all shadow-lg">
+                <span data-i18n="cta_explore">Explore Programs</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" onclick="preselectInquiry('Donation')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition-all">
+                <span data-i18n="cta_support">Support a Cause</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0">
+        <img src="./images/hero-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1800&q=80'" alt="Sustainable agriculture and rural community health" class="hero-bg absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-900/30"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div class="max-w-2xl text-white space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-gold text-slate-950 text-xs font-bold uppercase tracking-wider" data-i18n="hero3_badge">Sustainable Agriculture &amp; Health</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-i18n="hero3_title">Building Stronger, Greener Rural Communities</h2>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed" data-i18n="hero3_sub">Promoting organic farming, Jal Shivar water conservation, Vriksharopan tree plantation, and accessible rural medical camps.</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#reach" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm transition-all shadow-lg">
+                <span data-i18n="cta_impact">See Our Impact</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" onclick="preselectInquiry('Volunteer')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition-all">
+                <span data-i18n="cta_volunteer">Volunteer</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button onclick="prevSlide()" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 hover:bg-black/60 text-white items-center justify-center backdrop-blur-xs transition" aria-label="Previous Slide">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+      <button onclick="nextSlide()" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 hover:bg-black/60 text-white items-center justify-center backdrop-blur-xs transition" aria-label="Next Slide">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+        <button onclick="goToSlide(0)" class="hero-dot w-8 h-2.5 rounded-full bg-brand-amber transition-all" aria-label="Slide 1"></button>
+        <button onclick="goToSlide(1)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="Slide 2"></button>
+        <button onclick="goToSlide(2)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         C. ABOUT US SPLIT SECTION (2-COLUMN EDITORIAL)
+         ========================================================= -->
+    <section id="about" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+      <!-- Subtle 4% watermark motif -->
+      <svg class="absolute -right-24 -top-24 w-96 h-96 text-brand-green opacity-[0.04] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M100 10C140 10 180 50 180 100C180 150 140 190 100 190C60 190 20 150 20 100C20 50 60 10 100 10ZM100 35C70 55 55 85 55 115C75 100 95 85 100 35ZM100 35C105 85 125 100 145 115C145 85 130 55 100 35Z"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Story + Expandable Core Values -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-amber">
+              <span class="w-8 h-[2px] bg-brand-amber"></span>
+              <span data-i18n="about_kicker">About Our Organization</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy" data-i18n="about_title">Rooted in Parbhani, Driven by Seva &amp; Self-Reliance</h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed" data-i18n="about_p1">
+              Established in Parbhani and legally registered on 28 February 2025 under The Societies Registration Act, 1860 (Act XXI of 1860), Nrusinh Seva Pratishthan Parbhani is a grassroots non-governmental society led by dedicated local social workers.
+            </p>
+            <p class="text-slate-600 text-base leading-relaxed" data-i18n="about_p2">
+              We work directly with marginalized families, rural women, youth, and farmers across Parbhani district—turning local potential into sustainable livelihoods, digital readiness, and community resilience.
+            </p>
+
+            <!-- Expandable Core Values -->
+            <div id="core-values-panel" class="hidden pt-2 space-y-4">
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/80">
+                  <h4 class="font-heading font-bold text-brand-green text-sm mb-1" data-i18n="val1_title">Integrity &amp; Transparency</h4>
+                  <p class="text-xs text-slate-600" data-i18n="val1_desc">Accountable governance, verified statutory compliance, and measurable impact.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/80">
+                  <h4 class="font-heading font-bold text-brand-green text-sm mb-1" data-i18n="val2_title">Compassion / Seva</h4>
+                  <p class="text-xs text-slate-600" data-i18n="val2_desc">Dignified service to underserved communities, senior citizens, and youth.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/80">
+                  <h4 class="font-heading font-bold text-brand-green text-sm mb-1" data-i18n="val3_title">Inclusivity</h4>
+                  <p class="text-xs text-slate-600" data-i18n="val3_desc">Equal opportunities for rural women, girls, and marginalized households.</p>
+                </div>
+              </div>
+            </div>
+
+            <button id="about-toggle-btn" onclick="toggleCoreValues()" class="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-amber transition-colors">
+              <span id="about-toggle-text" data-i18n="btn_read_more_values">Read More: Our Core Values</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Right Column: Emblem & Verified Quick Facts Card -->
+          <div class="lg:col-span-5 reveal">
+            <div class="bg-brand-surface rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-emerald-950/10 transition-all">
+              <div class="flex items-center gap-4 pb-6 border-b border-slate-200">
+                <div class="w-20 h-20 rounded-full bg-white p-1.5 shadow-sm border border-slate-200 shrink-0">
+                  <img src="./image_54cec4.jpg" alt="Nrusinh Seva Pratishthan Emblem" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-bold mb-1.5">Reg. No. Parbhani/0000068/2025</span>
+                  <h3 class="font-heading font-extrabold text-brand-navy text-lg">Nrusinh Seva Pratishthan Parbhani</h3>
+                  <p class="text-xs text-slate-500">Seva • Skill • Self-Reliance</p>
+                </div>
+              </div>
+
+              <dl class="mt-6 space-y-3 text-sm">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500" data-i18n="fact_reg_date">Date of Registration</dt>
+                  <dd class="font-semibold text-brand-navy">28 February 2025</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500" data-i18n="fact_act">Legal Act</dt>
+                  <dd class="font-semibold text-brand-navy text-right">Societies Registration Act, 1860</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500" data-i18n="fact_darpan">NGO Darpan ID</dt>
+                  <dd class="font-semibold text-brand-navy">MH/2025/0856473</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500" data-i18n="fact_founder">Founder / Contact</dt>
+                  <dd class="font-semibold text-brand-navy">Mr. Krushna Sahebrao Paul</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         D. OUR VISION FULL-WIDTH BANNER
+         ========================================================= -->
+    <section id="vision" class="relative py-16 sm:py-20 bg-brand-amber text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 reveal">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-widest" data-i18n="vision_badge">Our Vision</span>
+        <blockquote class="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold leading-snug" data-i18n="vision_quote">
+          “To create an equitable, educated, and self-sustaining society where every individual has access to quality education, health security, clean environment, and social justice.”
+        </blockquote>
+        <p class="text-white/90 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed" data-i18n="vision_sub">
+          Advancing multi-disciplinary education, rural healthcare camps, afforestation, women &amp; youth empowerment, and community sports infrastructure across Parbhani.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         E. OUR PROGRAMS (FILTERABLE + MODAL)
+         ========================================================= -->
+    <section id="programs" class="py-16 sm:py-24 bg-brand-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-amber mb-2">
+              <span class="w-8 h-[2px] bg-brand-amber"></span>
+              <span data-i18n="prog_kicker">What We Do</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy" data-i18n="prog_title">Our Key Programs</h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="program-filters">
+            <button onclick="filterPrograms('All')" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-brand-green text-white transition" data-filter="All">All</button>
+            <button onclick="filterPrograms('Skill & Youth')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-green transition" data-filter="Skill & Youth">Skill &amp; Youth</button>
+            <button onclick="filterPrograms('Education')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-green transition" data-filter="Education">Education</button>
+            <button onclick="filterPrograms('Agriculture')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-green transition" data-filter="Agriculture">Agriculture</button>
+            <button onclick="filterPrograms('Health & Relief')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-green transition" data-filter="Health & Relief">Health &amp; Relief</button>
+          </div>
+        </div>
+
+        <!-- Program Cards Grid (Rendered via JS for clean filtering & modal) -->
+        <div id="programs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         F. REACH 2025–26 (ANIMATED COUNTERS)
+         ========================================================= -->
+    <section id="reach" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="reach_kicker">Our Footprint</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2" data-i18n="reach_title">Reach 2025–26</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 text-center">
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-green counter" data-target="1000" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_beneficiaries">Total Beneficiaries</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-amber counter" data-target="52" data-suffix="">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_villages">Villages Covered</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-green counter" data-target="500" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_women">Women Empowered</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-amber counter" data-target="200" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_children">Children Supported in Education</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-green counter" data-target="350" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_volunteers">Volunteers</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-amber counter" data-target="42" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_projects">Projects Executed</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-green counter" data-target="15" data-suffix="">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_schools">Schools Supported</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-amber counter" data-target="10" data-suffix="">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_computers">Computers for Girls</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-surface border border-slate-200/60 col-span-2 sm:col-span-1 reveal">
+            <div class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-green counter" data-target="5" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5" data-i18n="r_health">Health &amp; Hygiene Initiatives</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         G. STORIES OF CHANGE (TESTIMONIALS)
+         ========================================================= -->
+    <section id="stories" class="py-16 sm:py-24 bg-brand-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="stories_kicker">Community Voices</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2" data-i18n="stories_title">Stories of Change</h2>
+          </div>
+          <button onclick="toggleStoryTranslation()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-brand-navy hover:border-brand-amber transition">
+            <i data-lucide="languages" class="w-4 h-4 text-brand-amber"></i>
+            <span id="story-lang-btn">Show English Translation</span>
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
+          <article class="h-full flex flex-col bg-white p-7 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all reveal">
+            <i data-lucide="quote" class="w-8 h-8 text-brand-amber/40 mb-3"></i>
+            <p class="story-mr font-marathi text-lg text-brand-navy font-semibold leading-relaxed">“या संस्थेमुळे मला कौशल्य प्रशिक्षण मिळाले आणि आज मी स्वतःच्या पायावर उभी आहे.”</p>
+            <p class="story-en hidden text-base text-slate-600 italic mt-2">“Because of this organization, I received skill training and today I am standing on my own feet.”</p>
+            <footer class="mt-auto pt-4 border-t border-slate-100 text-xs font-bold text-brand-green uppercase tracking-wider">— प्रशिक्षित महिला लाभार्थी (Trained Woman Beneficiary)</footer>
+          </article>
+
+          <article class="h-full flex flex-col bg-white p-7 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all reveal" style="transition-delay: 80ms;">
+            <i data-lucide="quote" class="w-8 h-8 text-brand-amber/40 mb-3"></i>
+            <p class="story-mr font-marathi text-lg text-brand-navy font-semibold leading-relaxed">“नृसिंह सेवा प्रतिष्ठानने आमच्यासाठी संधी निर्माण केली, हे आमच्या भाग्याची गोष्ट आहे.”</p>
+            <p class="story-en hidden text-base text-slate-600 italic mt-2">“It is our good fortune that Nrusinh Seva Pratishthan created opportunities for us.”</p>
+            <footer class="mt-auto pt-4 border-t border-slate-100 text-xs font-bold text-brand-green uppercase tracking-wider">— प्रशिक्षणार्थी युवक (Youth Trainee)</footer>
+          </article>
+
+          <article class="h-full flex flex-col bg-white p-7 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all reveal" style="transition-delay: 160ms;">
+            <i data-lucide="quote" class="w-8 h-8 text-brand-amber/40 mb-3"></i>
+            <p class="story-mr font-marathi text-lg text-brand-navy font-semibold leading-relaxed">“गावात अशा प्रकारचे उपक्रम राबवणारी संस्था खूपच कमी आहेत. त्यांचे कार्य प्रेरणादायी आहे.”</p>
+            <p class="story-en hidden text-base text-slate-600 italic mt-2">“Very few organizations implement such initiatives in villages. Their work is truly inspiring.”</p>
+            <footer class="mt-auto pt-4 border-t border-slate-100 text-xs font-bold text-brand-green uppercase tracking-wider">— स्थानिक नागरिक (Local Citizen)</footer>
+          </article>
+
+          <article class="h-full flex flex-col bg-white p-7 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all reveal" style="transition-delay: 240ms;">
+            <i data-lucide="quote" class="w-8 h-8 text-brand-amber/40 mb-3"></i>
+            <p class="story-mr font-marathi text-lg text-brand-navy font-semibold leading-relaxed">“महिलांच्या सक्षमीकरणासाठी त्यांचे प्रयत्न खूप महत्त्वाचे आहेत. ही संस्था खरोखरच समाजासाठी कार्य करते.”</p>
+            <p class="story-en hidden text-base text-slate-600 italic mt-2">“Their efforts for women's empowerment are very important. This organization genuinely works for society.”</p>
+            <footer class="mt-auto pt-4 border-t border-slate-100 text-xs font-bold text-brand-green uppercase tracking-wider">— पालक / समुदाय सदस्य (Parent / Community Member)</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         H. MEDIA COVERAGE & 2026–2029 ROADMAP
+         ========================================================= -->
+    <section id="media" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Media Badges -->
+        <div class="reveal">
+          <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="media_kicker">In The News</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1" data-i18n="media_title">Media Coverage</h2>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-xl bg-brand-surface border border-slate-200 text-center">
+              <div class="font-heading font-extrabold text-lg text-brand-navy">Loksatta</div>
+              <div class="font-marathi text-xs text-slate-500">लोकसत्ता</div>
+            </div>
+            <div class="p-5 rounded-xl bg-brand-surface border border-slate-200 text-center">
+              <div class="font-heading font-extrabold text-lg text-brand-navy">Maharashtra Times</div>
+              <div class="font-marathi text-xs text-slate-500">महाराष्ट्र टाइम्स</div>
+            </div>
+            <div class="p-5 rounded-xl bg-brand-surface border border-slate-200 text-center">
+              <div class="font-heading font-extrabold text-lg text-brand-navy">Divya Marathi</div>
+              <div class="font-marathi text-xs text-slate-500">दिव्य मराठी</div>
+            </div>
+            <div class="p-5 rounded-xl bg-brand-surface border border-slate-200 text-center">
+              <div class="font-heading font-extrabold text-lg text-brand-navy">Sakal</div>
+              <div class="font-marathi text-xs text-slate-500">सकाळ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2026-2029 Roadmap -->
+        <div id="roadmap" class="reveal">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="road_kicker">Future Plan</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1" data-i18n="road_title">2026–2029 Strategic Roadmap</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-xl bg-brand-surface border border-slate-200/80 hover:-translate-y-1 transition-transform">
+              <div class="w-10 h-10 rounded-lg bg-brand-green/10 text-brand-green flex items-center justify-center mb-4">
+                <i data-lucide="scissors" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-heading font-bold text-brand-navy text-base mb-2" data-i18n="road1_t">Women's Skill Centers</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="road1_d">Dedicated block-level tailoring, handicraft &amp; SHG enterprise hubs across Parbhani.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-brand-surface border border-slate-200/80 hover:-translate-y-1 transition-transform">
+              <div class="w-10 h-10 rounded-lg bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                <i data-lucide="sprout" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-heading font-bold text-brand-navy text-base mb-2" data-i18n="road2_t">Organic &amp; Vermicompost</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="road2_d">Expanded farmer field schools for organic farming, vermicomposting &amp; water conservation.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-brand-surface border border-slate-200/80 hover:-translate-y-1 transition-transform">
+              <div class="w-10 h-10 rounded-lg bg-brand-green/10 text-brand-green flex items-center justify-center mb-4">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-heading font-bold text-brand-navy text-base mb-2" data-i18n="road3_t">Defense &amp; Police Academy</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="road3_d">Permanent physical &amp; competitive exam pre-recruitment academy for rural youth.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-brand-surface border border-slate-200/80 hover:-translate-y-1 transition-transform">
+              <div class="w-10 h-10 rounded-lg bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                <i data-lucide="ambulance" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-heading font-bold text-brand-navy text-base mb-2" data-i18n="road4_t">Mobile Health Clinics</h3>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="road4_d">Mobile medical vans and rural blood testing centers serving remote villages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         I. GOVERNANCE, TRANSPARENCY & COMPLIANCE BAND
+         ========================================================= -->
+    <section id="governance" class="py-16 bg-brand-surface border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="gov_kicker">Trust &amp; Accountability</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1" data-i18n="gov_title">Governance &amp; Verified Credentials</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-8 reveal">
+          <div class="bg-white p-6 rounded-xl border-2 border-brand-navy/15 shadow-xs">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-1">Societies Registration Act, 1860</div>
+            <div class="font-heading font-extrabold text-lg text-brand-navy">Parbhani/0000068/2025</div>
+            <div class="text-xs text-brand-green font-semibold mt-1">Registered: 28 February 2025</div>
+          </div>
+          <div class="bg-white p-6 rounded-xl border-2 border-brand-navy/15 shadow-xs">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-1">Permanent Account Number (PAN)</div>
+            <div class="font-heading font-extrabold text-lg text-brand-navy">AAFTN0487P</div>
+            <div class="text-xs text-brand-green font-semibold mt-1">Verified Entity PAN</div>
+          </div>
+          <div class="bg-white p-6 rounded-xl border-2 border-brand-navy/15 shadow-xs">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-1">NITI Aayog NGO Darpan ID</div>
+            <div class="font-heading font-extrabold text-lg text-brand-navy">MH/2025/0856473</div>
+            <div class="text-xs text-brand-green font-semibold mt-1">Registered: 17 October 2025</div>
+          </div>
+        </div>
+
+        <!-- Placeholder Download Row -->
+        <div class="flex flex-wrap items-center justify-center gap-4 reveal">
+          <button type="button" onclick="showToast('Organization Profile PDF will be available soon.')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:border-brand-green transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-brand-green"></i>
+            <span>Organization Profile PDF</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">Coming Soon</span>
+          </button>
+          <button type="button" onclick="showToast('Activity Report / Strategic Roadmap PDF will be available soon.')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:border-brand-green transition">
+            <i data-lucide="file-bar-chart" class="w-4 h-4 text-brand-green"></i>
+            <span>Activity Report &amp; Roadmap</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">Coming Soon</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         J. CONTACT & GET INVOLVED SECTION
+         ========================================================= -->
+    <section id="contact" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <!-- Left: Contact Info + Map -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-amber" data-i18n="contact_kicker">Get In Touch</span>
+              <h2 class="text-3xl font-extrabold text-brand-navy mt-1" data-i18n="contact_title">Contact &amp; Get Involved</h2>
+              <p class="text-sm text-slate-600 mt-2" data-i18n="contact_sub">Reach out for CSR partnerships, volunteering, or supporting our rural initiatives in Parbhani.</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-amber shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-brand-navy">Registered Office</div>
+                  <div class="text-slate-600">At Kakde Nagar, Parbhani, Maharashtra – 431401</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-brand-amber shrink-0"></i>
+                <a href="tel:+919673330044" class="font-semibold text-brand-navy hover:text-brand-green">+91 9673330044</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-brand-amber shrink-0"></i>
+                <a href="mailto:krishnapaul1770@gmail.com" class="font-semibold text-brand-navy hover:text-brand-green">krishnapaul1770@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div class="rounded-xl overflow-hidden border border-slate-200 h-56 shadow-xs">
+              <iframe
+                title="Kakde Nagar, Parbhani Map"
+                src="https://www.google.com/maps?q=Kakde+Nagar,Parbhani,Maharashtra+431401&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Right: Inquiry Form -->
+          <div class="lg:col-span-7 reveal">
+            <!-- Replace YOUR_FORM_ID with your Formspree or Web3Forms endpoint -->
+            <form id="inquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="handleFormSubmit(event)" class="bg-brand-surface p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-5">
+              <h3 class="font-heading font-bold text-xl text-brand-navy" data-i18n="form_title">Send an Inquiry</h3>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-name" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="form_name">Full Name *</label>
+                  <input id="inq-name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-green" />
+                </div>
+                <div>
+                  <label for="inq-contact" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="form_contact">Phone or Email *</label>
+                  <input id="inq-contact" type="text" required placeholder="+91 98XXXXXXXX / email" class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-green" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-type" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="form_type">Inquiry Type</label>
+                <select id="inq-type" class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-green">
+                  <option value="CSR Partnership">CSR Partnership</option>
+                  <option value="Volunteer">Volunteer</option>
+                  <option value="Donation">Donation</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inq-msg" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="form_msg">Message *</label>
+                <textarea id="inq-msg" rows="4" required placeholder="How would you like to collaborate or support?" class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-green"></textarea>
+              </div>
+
+              <button id="inq-submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm shadow-md transition-all disabled:opacity-60">
+                <span data-i18n="form_submit">Submit Inquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MULTI-COLUMN DARK FOOTER (#1B4D3E)
+       ========================================================= -->
+  <footer class="bg-brand-green text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+        <!-- Col 1: Logo Badge + Mission -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-full bg-white p-1.5 shadow-sm shrink-0">
+              <img src="./image_54cec4.jpg" alt="Nrusinh Seva Pratishthan Parbhani Logo" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="font-heading font-extrabold text-base leading-tight">Nrusinh Seva Pratishthan</div>
+              <div class="text-xs text-brand-gold font-semibold">Parbhani, Maharashtra</div>
+            </div>
+          </div>
+          <p class="text-xs text-emerald-100/85 leading-relaxed">
+            Empowering Lives Through Skills, Self-Reliance, and Sustainable Livelihoods. Registered under The Societies Registration Act, 1860.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-brand-gold mb-4" data-i18n="footer_links">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100/90">
+            <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="#vision" class="hover:text-white transition">Vision &amp; Mission</a></li>
+            <li><a href="#reach" class="hover:text-white transition">Reach 2025–26</a></li>
+            <li><a href="#stories" class="hover:text-white transition">Stories of Change</a></li>
+            <li><a href="#governance" class="hover:text-white transition">Governance &amp; Compliance</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Programs -->
+        <div>
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-brand-gold mb-4" data-i18n="nav_programs">Programs</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100/90">
+            <li><a href="#programs" class="hover:text-white transition">Women Skill Enhancement</a></li>
+            <li><a href="#programs" class="hover:text-white transition">Digital Literacy &amp; IT</a></li>
+            <li><a href="#programs" class="hover:text-white transition">Youth &amp; Defense Coaching</a></li>
+            <li><a href="#programs" class="hover:text-white transition">Sustainable Agriculture</a></li>
+            <li><a href="#programs" class="hover:text-white transition">Community Health &amp; Relief</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Registered Office -->
+        <div>
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-brand-gold mb-4" data-i18n="footer_office">Registered Office</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100/90">
+            <li>At Kakde Nagar, Parbhani, Maharashtra – 431401</li>
+            <li>Founder: Mr. Krushna Sahebrao Paul</li>
+            <li><a href="tel:+919673330044" class="hover:text-white">+91 9673330044</a></li>
+            <li><a href="mailto:krishnapaul1770@gmail.com" class="hover:text-white">krishnapaul1770@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/75">
+        <p>© 2026 Nrusinh Seva Pratishthan Parbhani. All rights reserved.</p>
+        <p>Reg. No.: Parbhani/0000068/2025 • PAN: AAFTN0487P • Darpan: MH/2025/0856473</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919673330044?text=Hello%20Nrusinh%20Seva%20Pratishthan%2C%20I%20would%20like%20to%20connect%20regarding%20CSR%20%2F%20Volunteering%20%2F%20Donation." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-brand-green hover:bg-brand-greenDark text-white font-bold text-xs shadow-xl whatsapp-pulse transition" aria-label="Chat on WhatsApp">
+    <i data-lucide="message-circle" class="w-5 h-5 text-emerald-300"></i>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- Donation / Support Modal -->
+  <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeDonateModal()"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl z-10">
+      <button onclick="closeDonateModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-100" aria-label="Close Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-heading font-extrabold text-2xl text-brand-navy mb-4">Support Nrusinh Seva Pratishthan</h3>
+      <div class="flex gap-2 mb-5 border-b border-slate-200 pb-3">
+        <button type="button" onclick="switchDonateTab('bank')" id="tab-bank-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-brand-green text-white">Bank / UPI Support</button>
+        <button type="button" onclick="switchDonateTab('csr')" id="tab-csr-btn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">CSR / In-Kind Partnership</button>
+      </div>
+      <div id="donate-tab-bank" class="space-y-3 text-sm text-slate-600">
+        <p class="text-xs text-slate-500">Direct bank transfer &amp; UPI details (update with verified account details):</p>
+        <div class="p-4 rounded-xl bg-brand-surface border border-slate-200 space-y-2 text-xs">
+          <div><span class="font-bold text-brand-navy">Account Name:</span> Nrusinh Seva Pratishthan Parbhani</div>
+          <div><span class="font-bold text-brand-navy">Bank Name:</span> [Bank Name Placeholder]</div>
+          <div><span class="font-bold text-brand-navy">Account No.:</span> [Account Number Placeholder]</div>
+          <div><span class="font-bold text-brand-navy">IFSC Code:</span> [IFSC Code Placeholder]</div>
+          <div><span class="font-bold text-brand-navy">UPI ID:</span> [upi-id@bank Placeholder]</div>
+        </div>
+      </div>
+      <div id="donate-tab-csr" class="hidden space-y-4 text-sm text-slate-600">
+        <p>Partner with us for CSR-funded women’s skill centers, girls’ computer labs, or rural health camps in Parbhani.</p>
+        <a href="#contact" onclick="closeDonateModal(); preselectInquiry('CSR Partnership');" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-amber text-white text-xs font-bold hover:bg-brand-amberDark">Go to CSR Inquiry Form</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Program Detail Modal -->
+  <div id="program-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeProgramModal()"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl z-10">
+      <button onclick="closeProgramModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-100" aria-label="Close Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span id="modal-cat" class="inline-block px-3 py-1 rounded-full bg-brand-amber/15 text-brand-amber text-xs font-bold mb-3"></span>
+      <h3 id="modal-title" class="font-heading font-extrabold text-2xl text-brand-navy mb-3"></h3>
+      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeProgramModal()" class="px-5 py-2 rounded-full border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">Close</button>
+        <a href="#contact" onclick="closeProgramModal(); preselectInquiry('CSR Partnership');" class="px-5 py-2 rounded-full bg-brand-amber text-white text-xs font-bold hover:bg-brand-amberDark">Partner / Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-brand-navy text-white text-xs font-bold shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    /* =========================================================
+       1. PROGRAMS DATA & RENDERING
+       ========================================================= */
+    const programsData = [
+      {
+        id: 1,
+        category: 'Skill & Youth',
+        titleEn: 'Women Skill Enhancement & Micro-Entrepreneurship',
+        titleMr: 'महिला कौशल्य विकास व सूक्ष्म उद्योजकता',
+        descEn: 'Tailoring, garment construction, handicrafts, Self-Help Group (SHG) formation, and micro-credit guidance for rural women.',
+        descMr: 'ग्रामीण महिलांसाठी शिवणकाम, वस्त्रनिर्मिती, हस्तकला, बचत गट (SHG) स्थापना आणि सूक्ष्म-कर्ज मार्गदर्शन.',
+        img: './images/women-skill.jpg',
+        fallback: 'https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 2,
+        category: 'Education',
+        titleEn: 'Digital Literacy & Computer Education',
+        titleMr: 'डिजिटल साक्षरता व संगणक शिक्षण',
+        descEn: 'Girls’ computer lab, basic IT, office software, e-governance services, and digital financial literacy.',
+        descMr: 'मुलींसाठी संगणक प्रयोगशाळा, मूलभूत आयटी, ऑफिस सॉफ्टवेअर, ई-गव्हर्नन्स आणि डिजिटल आर्थिक साक्षरता.',
+        img: './images/digital-lab.jpg',
+        fallback: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 3,
+        category: 'Skill & Youth',
+        titleEn: 'Youth Career Guidance & Defense/Police Pre-Recruitment',
+        titleMr: 'युवा करिअर मार्गदर्शन व पोलीस/संरक्षण भरती पूर्व प्रशिक्षण',
+        descEn: 'MPSC/UPSC competitive exam coaching combined with structured physical pre-recruitment training.',
+        descMr: 'MPSC/UPSC स्पर्धा परीक्षा मार्गदर्शन आणि शारीरिक पोलीस/संरक्षण भरती पूर्व प्रशिक्षण.',
+        img: './images/youth-defense.jpg',
+        fallback: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 4,
+        category: 'Agriculture',
+        titleEn: 'Agricultural & Agri-Skill Training for Farmers',
+        titleMr: 'शेतकऱ्यांसाठी कृषी व सेंद्रिय शेती प्रशिक्षण',
+        descEn: 'Organic farming, vermicomposting, Jal Shivar water management, and Vriksharopan tree plantation drives.',
+        descMr: 'सेंद्रिय शेती, गांडूळ खत निर्मिती, जल शिवार जलसंधारण आणि वृक्षारोपण मोहीम.',
+        img: './images/agri-training.jpg',
+        fallback: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 5,
+        category: 'Health & Relief',
+        titleEn: 'Community Health, Social Welfare & Relief',
+        titleMr: 'सामुदायिक आरोग्य, समाजकल्याण व आपत्ती निवारण',
+        descEn: 'Blood donation drives, rural medical camps, Annadaana food distribution, disaster relief, and senior citizen & orphan support.',
+        descMr: 'रक्तदान शिबिरे, ग्रामीण आरोग्य तपासणी शिबिरे, अन्नदान, आपत्ती निवारण आणि ज्येष्ठ नागरिक व अनाथ सहाय्य.',
+        img: './images/health-camp.jpg',
+        fallback: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 6,
+        category: 'Skill & Youth',
+        titleEn: 'Soft Skills, Leadership & Sports',
+        titleMr: 'सॉफ्ट स्किल्स, नेतृत्व विकास व क्रीडा',
+        descEn: 'Personality development, Samaj Seva Shibir, Vyayamshala gyms, and rural sports tournaments.',
+        descMr: 'व्यक्तिमत्व विकास, समाज सेवा शिबिर, व्यायामशाळा आणि ग्रामीण क्रीडा स्पर्धा.',
+        img: './images/soft-skills.jpg',
+        fallback: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let currentLang = 'en';
+    let currentFilter = 'All';
+
+    function renderPrograms(filter = 'All') {
+      currentFilter = filter;
+      const grid = document.getElementById('programs-grid');
+      const items = filter === 'All' ? programsData : programsData.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map((p, idx) => `
+        <article onclick="openProgramModal(${p.id})" class="group cursor-pointer h-full bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all flex flex-col reveal visible" style="transition-delay: ${idx * 80}ms;">
+          <div class="aspect-[16/10] overflow-hidden relative bg-slate-200">
+            <img src="${p.img}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.titleEn}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-green text-[11px] font-bold shadow-xs">${p.category}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-brand-navy group-hover:text-brand-green transition-colors mb-2">${currentLang === 'mr' ? p.titleMr : p.titleEn}</h3>
+              <p class="text-sm text-slate-600 line-clamp-3">${currentLang === 'mr' ? p.descMr : p.descEn}</p>
+            </div>
+            <div class="mt-auto pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-brand-amber">
+              <span>${currentLang === 'mr' ? 'अधिक वाचा' : 'Read More'}</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterPrograms(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === cat;
+        btn.className = active
+          ? 'filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-brand-green text-white transition'
+          : 'filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-green transition';
+      });
+      renderPrograms(cat);
+    }
+
+    function openProgramModal(id) {
+      const p = programsData.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-cat').textContent = p.category;
+      document.getElementById('modal-title').textContent = currentLang === 'mr' ? p.titleMr : p.titleEn;
+      document.getElementById('modal-desc').textContent = currentLang === 'mr' ? p.descMr : p.descEn;
+      const modal = document.getElementById('program-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProgramModal() {
+      const modal = document.getElementById('program-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================
+       2. HERO CAROUSEL
+       ========================================================= */
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    let carouselTimer = setInterval(nextSlide, 6000);
+
+    function showSlide(idx) {
+      slideIndex = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const isActive = i === slideIndex;
+        s.classList.toggle('active', isActive);
+        s.classList.toggle('opacity-100', isActive);
+        s.classList.toggle('opacity-0', !isActive);
+        s.classList.toggle('pointer-events-none', !isActive);
+        s.classList.toggle('z-10', isActive);
+        s.classList.toggle('z-0', !isActive);
+      });
+      dots.forEach((d, i) => {
+        d.className = i === slideIndex
+          ? 'hero-dot w-8 h-2.5 rounded-full bg-brand-amber transition-all'
+          : 'hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all';
+      });
+    }
+
+    function nextSlide() { showSlide(slideIndex + 1); }
+    function prevSlide() { showSlide(slideIndex - 1); }
+    function goToSlide(i) { showSlide(i); }
+
+    const heroEl = document.getElementById('hero-carousel');
+    heroEl.addEventListener('mouseenter', () => clearInterval(carouselTimer));
+    heroEl.addEventListener('mouseleave', () => { carouselTimer = setInterval(nextSlide, 6000); });
+
+    // Touch-swipe support for mobile hero carousel
+    let touchStartX = 0;
+    heroEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    heroEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) { diff < 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    /* =========================================================
+       3. SCROLL PROGRESS, REVEAL & REACH COUNTERS
+       ========================================================= */
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    let countersStarted = false;
+    const reachObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.counter').forEach(el => {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1800;
+            const start = performance.now();
+            function tick(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.floor(eased * target).toLocaleString('en-IN') + suffix;
+              if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+          reachObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.2 });
+
+    reachObserver.observe(document.getElementById('reach'));
+
+    /* =========================================================
+       4. BILINGUAL TOGGLE (EN / मराठी)
+       ========================================================= */
+    const i18n = {
+      en: {
+        brand_name: 'Nrusinh Seva Pratishthan',
+        brand_city: 'Parbhani',
+        nav_about: 'About Us',
+        nav_our_story: 'Our Story',
+        nav_vision: 'Vision & Mission',
+        nav_governance: 'Governance',
+        nav_compliance: 'Compliance',
+        nav_programs: 'Programs',
+        nav_prog_women: "Women's Skilling",
+        nav_prog_digital: 'Digital Literacy',
+        nav_prog_youth: 'Youth & Defense',
+        nav_prog_agri: 'Agriculture & Environment',
+        nav_prog_health: 'Health & Relief',
+        nav_involved: 'Get Involved',
+        nav_csr: 'Partner for CSR',
+        nav_volunteer: 'Volunteer',
+        nav_donate_link: 'Donate',
+        nav_resources: 'Resources',
+        nav_stories: 'Stories of Change',
+        nav_media: 'Media & Press',
+        nav_roadmap: '2026–2029 Roadmap',
+        nav_contact: 'Contact',
+        btn_donate: 'DONATE',
+        hero1_badge: 'Women Skill Enhancement',
+        hero1_title: 'Empowering Rural Women for Self-Reliance',
+        hero1_sub: 'Equipping women across Parbhani with tailoring, garment construction, handicrafts, and Self-Help Group (SHG) micro-entrepreneurship.',
+        hero2_badge: 'Digital Literacy & Youth Skilling',
+        hero2_title: 'Bridging the Digital Divide in Parbhani',
+        hero2_sub: "Rural girls' computer labs, digital financial literacy, and MPSC/UPSC & defense pre-recruitment guidance for ambitious youth.",
+        hero3_badge: 'Sustainable Agriculture & Health',
+        hero3_title: 'Building Stronger, Greener Rural Communities',
+        hero3_sub: 'Promoting organic farming, Jal Shivar water conservation, Vriksharopan tree plantation, and accessible rural medical camps.',
+        cta_read_more: 'Read More',
+        cta_partner: 'Partner With Us',
+        cta_explore: 'Explore Programs',
+        cta_support: 'Support a Cause',
+        cta_impact: 'See Our Impact',
+        cta_volunteer: 'Volunteer',
+        about_kicker: 'About Our Organization',
+        about_title: 'Rooted in Parbhani, Driven by Seva & Self-Reliance',
+        about_p1: 'Established in Parbhani and legally registered on 28 February 2025 under The Societies Registration Act, 1860 (Act XXI of 1860), Nrusinh Seva Pratishthan Parbhani is a grassroots non-governmental society led by dedicated local social workers.',
+        about_p2: 'We work directly with marginalized families, rural women, youth, and farmers across Parbhani district—turning local potential into sustainable livelihoods, digital readiness, and community resilience.',
+        btn_read_more_values: 'Read More: Our Core Values',
+        vision_badge: 'Our Vision',
+        vision_quote: '“To create an equitable, educated, and self-sustaining society where every individual has access to quality education, health security, clean environment, and social justice.”',
+        vision_sub: 'Advancing multi-disciplinary education, rural healthcare camps, afforestation, women & youth empowerment, and community sports infrastructure across Parbhani.',
+        prog_kicker: 'What We Do',
+        prog_title: 'Our Key Programs',
+        reach_kicker: 'Our Footprint',
+        reach_title: 'Reach 2025–26',
+        r_beneficiaries: 'Total Beneficiaries',
+        r_villages: 'Villages Covered',
+        r_women: 'Women Empowered',
+        r_children: 'Children Supported in Education',
+        r_volunteers: 'Volunteers',
+        r_projects: 'Projects Executed',
+        r_schools: 'Schools Supported',
+        r_computers: 'Computers for Girls',
+        r_health: 'Health & Hygiene Initiatives',
+        stories_kicker: 'Community Voices',
+        stories_title: 'Stories of Change',
+        media_kicker: 'In The News',
+        media_title: 'Media Coverage',
+        road_kicker: 'Future Plan',
+        road_title: '2026–2029 Strategic Roadmap',
+        gov_kicker: 'Trust & Accountability',
+        gov_title: 'Governance & Verified Credentials',
+        contact_kicker: 'Get In Touch',
+        contact_title: 'Contact & Get Involved',
+        contact_sub: 'Reach out for CSR partnerships, volunteering, or supporting our rural initiatives in Parbhani.',
+        form_title: 'Send an Inquiry',
+        form_submit: 'Submit Inquiry'
+      },
+      mr: {
+        brand_name: 'नृसिंह सेवा प्रतिष्ठान',
+        brand_city: 'परभणी',
+        nav_about: 'आमच्याबद्दल',
+        nav_our_story: 'आमची ओळख',
+        nav_vision: 'दृष्टिकोन व ध्येय',
+        nav_governance: 'प्रशासन',
+        nav_compliance: 'नोंदणी व पारदर्शकता',
+        nav_programs: 'उपक्रम',
+        nav_prog_women: 'महिला कौशल्य विकास',
+        nav_prog_digital: 'डिजिटल साक्षरता',
+        nav_prog_youth: 'युवा व संरक्षण भरती',
+        nav_prog_agri: 'कृषी व पर्यावरण',
+        nav_prog_health: 'आरोग्य व मदतकार्य',
+        nav_involved: 'सहभागी व्हा',
+        nav_csr: 'CSR भागीदारी',
+        nav_volunteer: 'स्वयंसेवक व्हा',
+        nav_donate_link: 'देणगी द्या',
+        nav_resources: 'माहिती व यशोगाथा',
+        nav_stories: 'बदलाच्या गोष्टी',
+        nav_media: 'प्रसारमाध्यमे',
+        nav_roadmap: '२०२६–२०२९ आराखडा',
+        nav_contact: 'संपर्क',
+        btn_donate: 'मदत करा',
+        hero1_badge: 'महिला कौशल्य विकास',
+        hero1_title: 'ग्रामीण महिलांना स्वावलंबनासाठी सक्षम करणे',
+        hero1_sub: 'परभणीतील महिलांना शिवणकाम, वस्त्रनिर्मिती, हस्तकला आणि बचत गट (SHG) सूक्ष्म-उद्योजकतेचे प्रशिक्षण.',
+        hero2_badge: 'डिजिटल साक्षरता व युवा कौशल्य',
+        hero2_title: 'परभणीतील डिजिटल दरी दूर करणे',
+        hero2_sub: 'ग्रामीण मुलींसाठी संगणक प्रयोगशाळा, डिजिटल आर्थिक साक्षरता आणि MPSC/UPSC व संरक्षण भरती मार्गदर्शन.',
+        hero3_badge: 'शाश्वत शेती व सामुदायिक आरोग्य',
+        hero3_title: 'सशक्त आणि हरित ग्रामीण समाज घडवणे',
+        hero3_sub: 'सेंद्रिय शेती, जल शिवार जलसंधारण, वृक्षारोपण मोहीम आणि ग्रामीण आरोग्य तपासणी शिबिरे.',
+        cta_read_more: 'अधिक वाचा',
+        cta_partner: 'भागीदार व्हा',
+        cta_explore: 'उपक्रम पहा',
+        cta_support: 'मदत करा',
+        cta_impact: 'आमचा प्रभाव पहा',
+        cta_volunteer: 'स्वयंसेवक व्हा',
+        about_kicker: 'संस्थेबद्दल',
+        about_title: 'परभणीत रुजलेली, सेवा आणि स्वावलंबनाने प्रेरित संस्था',
+        about_p1: 'परभणी येथे स्थापन झालेली आणि २८ फेब्रुवारी २०२५ रोजी सोसायटी नोंदणी कायदा, १८६० अंतर्गत कायदेशीररीत्या नोंदणीकृत नृसिंह सेवा प्रतिष्ठान परभणी ही स्थानिक समाजसेवकांनी चालवलेली स्वयंसेवी संस्था आहे.',
+        about_p2: 'आम्ही परभणी जिल्ह्यातील वंचित कुटुंबे, ग्रामीण महिला, युवक आणि शेतकऱ्यांसोबत थेट काम करतो—स्थानिक क्षमतेचे शाश्वत उपजीविकेत रूपांतर करतो.',
+        btn_read_more_values: 'अधिक वाचा: आमची मूल्ये',
+        vision_badge: 'आमचा दृष्टिकोन',
+        vision_quote: '“प्रत्येक व्यक्तीला दर्जेदार शिक्षण, आरोग्य सुरक्षा, स्वच्छ पर्यावरण आणि सामाजिक न्याय मिळेल असा समतावादी, सुशिक्षित आणि स्वावलंबी समाज घडवणे.”',
+        vision_sub: 'परभणीत बहुविद्याशाखीय शिक्षण, ग्रामीण आरोग्य शिबिरे, वृक्षारोपण, महिला व युवा सक्षमीकरण आणि क्रीडा सुविधांचा विकास.',
+        prog_kicker: 'आमचे कार्य',
+        prog_title: 'प्रमुख उपक्रम',
+        reach_kicker: 'आमचा विस्तार',
+        reach_title: 'पोहोच २०२५–२६',
+        r_beneficiaries: 'एकूण लाभार्थी',
+        r_villages: 'गावांमध्ये पोहोच',
+        r_women: 'सक्षम महिला',
+        r_children: 'शिक्षण सहाय्यित मुले',
+        r_volunteers: 'स्वयंसेवक',
+        r_projects: 'पूर्ण प्रकल्प',
+        r_schools: 'सहाय्यित शाळा',
+        r_computers: 'मुलींसाठी संगणक',
+        r_health: 'आरोग्य व स्वच्छता उपक्रम',
+        stories_kicker: 'समाजाचा आवाज',
+        stories_title: 'बदलाच्या गोष्टी',
+        media_kicker: 'प्रसारमाध्यमांत',
+        media_title: 'प्रसारमाध्यम प्रसिद्धी',
+        road_kicker: 'भविष्यातील योजना',
+        road_title: '२०२६–२०२९ धोरणात्मक आराखडा',
+        gov_kicker: 'विश्वास आणि पारदर्शकता',
+        gov_title: 'प्रशासन व प्रमाणित नोंदणी',
+        contact_kicker: 'संपर्क साधा',
+        contact_title: 'संपर्क आणि सहभागी व्हा',
+        contact_sub: 'CSR भागीदारी, स्वयंसेवा किंवा परभणीतील ग्रामीण उपक्रमांना पाठिंबा देण्यासाठी संपर्क साधा.',
+        form_title: 'चौकशी पाठवा',
+        form_submit: 'चौकशी सबमिट करा'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'mr' : 'en';
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-en-pill').className = currentLang === 'en' ? 'text-brand-green font-extrabold' : 'text-slate-400';
+      document.getElementById('lang-mr-pill').className = currentLang === 'mr' ? 'text-brand-green font-extrabold font-marathi' : 'text-slate-500 font-marathi';
+
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderPrograms(currentFilter);
+    }
+
+    /* =========================================================
+       5. INTERACTIVE HELPERS (DRAWER, VALUES, STORIES, FORM)
+       ========================================================= */
+    function openMobileMenu() {
+      document.getElementById('mobile-drawer').classList.remove('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-drawer').classList.add('hidden');
+    }
+
+    function toggleCoreValues() {
+      const panel = document.getElementById('core-values-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    let showingEnglishStories = false;
+    function toggleStoryTranslation() {
+      showingEnglishStories = !showingEnglishStories;
+      document.querySelectorAll('.story-en').forEach(el => {
+        el.classList.toggle('hidden', !showingEnglishStories);
+      });
+      document.getElementById('story-lang-btn').textContent = showingEnglishStories ? 'Hide English Translation' : 'Show English Translation';
+    }
+
+    function preselectInquiry(type) {
+      const sel = document.getElementById('inq-type');
+      if (sel) sel.value = type;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 4000);
+    }
+
+    function openDonateModal() {
+      const m = document.getElementById('donate-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDonateModal() {
+      const m = document.getElementById('donate-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProgramModal();
+        closeDonateModal();
+      }
+    });
+    function switchDonateTab(tab) {
+      const isBank = tab === 'bank';
+      document.getElementById('donate-tab-bank').classList.toggle('hidden', !isBank);
+      document.getElementById('donate-tab-csr').classList.toggle('hidden', isBank);
+      document.getElementById('tab-bank-btn').className = isBank ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-brand-green text-white' : 'px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+      document.getElementById('tab-csr-btn').className = !isBank ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-brand-green text-white' : 'px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('inq-submit-btn');
+      const name = document.getElementById('inq-name').value.trim();
+      const contact = document.getElementById('inq-contact').value.trim();
+      const type = document.getElementById('inq-type').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+      const isPhone = /^(\+91[\-\s]?)?[6-9]\d{9}$/.test(contact.replace(/\s+/g, ''));
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+      if (!name || !msg || (!isPhone && !isEmail)) {
+        showToast('Please enter a valid name, 10-digit phone or email, and message.');
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<span>Sending...</span>';
+      try {
+        if (form.action.includes('YOUR_FORM_ID')) {
+          showToast('Thank you! Your inquiry has been received. We will contact you shortly.');
+          form.reset();
+        } else {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name, contact, type, message: msg })
+          });
+          if (res.ok) {
+            showToast('Thank you! Your inquiry has been sent successfully.');
+            form.reset();
+          } else {
+            showToast('Submission failed. Please contact us on WhatsApp or phone.');
+          }
+        }
+      } catch {
+        showToast('Network error. Please try again or reach out via WhatsApp.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Submit Inquiry</span><i data-lucide="send" class="w-4 h-4"></i>';
+        lucide.createIcons();
+      }
+    }
+
+    // Initial render
+    renderPrograms('All');
+  </script>
+</body>
+</html>
