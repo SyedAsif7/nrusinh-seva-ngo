@@ -10,8 +10,8 @@
 //    so anyone can READ public data, while only authenticated admins can WRITE.
 // ============================================================================
 
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://ybkxbztqvvojisncvrvy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_DfwSY43nM7c8BJd_-ZUUWg__x4uG_OD';
 const STORAGE_BUCKET = 'ngo-media';
 
 function isSupabaseConfigured() {
