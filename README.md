@@ -59,7 +59,7 @@ Then open `http://localhost:8080` in your browser.
 
 ## Deployment
 
-This project is zero-dependency and deploys directly to **Vercel**, **Netlify**, or **Cloudflare Pages** from the `main` branch.
+This project is zero-dependency and is deployed on **Vercel** from the `main` branch: https://nrusinh-seva-ngo.vercel.app/
 
 ---
 
