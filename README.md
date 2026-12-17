@@ -2,7 +2,7 @@
 
 Official website for **Nrusinh Seva Pratishthan Parbhani**, a registered non-governmental society in Parbhani, Maharashtra, India, dedicated to empowering rural women, youth, and farmers through skill development, digital literacy, sustainable agriculture, and community health.
 
-**Live Website:** https://nrusinh-seva-ngo.vercel.app/
+**Live Website:** https://nrusinh-seva-ngo.syedasif111005.workers.dev/
 
 ---
 
@@ -59,7 +59,7 @@ Then open `http://localhost:8080` in your browser.
 
 ## Deployment
 
-This project is zero-dependency and is deployed on **Vercel** from the `main` branch: https://nrusinh-seva-ngo.vercel.app/
+This project is zero-dependency and is deployed on **Cloudflare** from the `main` branch: https://nrusinh-seva-ngo.syedasif111005.workers.dev/
 
 ---
 
