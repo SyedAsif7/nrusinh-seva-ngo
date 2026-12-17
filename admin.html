@@ -410,6 +410,18 @@
 
       const { data: hero } = await sb.from('hero_slides').select('*').order('sort_order');
       renderHeroEditor(hero && hero.length ? hero : DEFAULT_CMS_DATA.hero_slides);
+
+      const { data: progs } = await sb.from('programs').select('*').order('sort_order');
+      renderProgramsEditor(progs || []);
+
+      const { data: stories } = await sb.from('stories').select('*').order('sort_order');
+      renderStoriesEditor(stories || []);
+
+      const { data: media } = await sb.from('media_items').select('*').order('sort_order');
+      renderMediaEditor(media || []);
+
+      const { data: bearers } = await sb.from('office_bearers').select('*').order('sort_order');
+      renderBearersEditor(bearers || []);
     }
 
     function renderHeroEditor(slides) {
@@ -514,10 +526,140 @@
       showAdminToast(error ? 'Error: ' + error.message : 'Reach metrics saved!');
     }
 
-    function addProgramRow() { showAdminToast('Program editor ready — connect Supabase to add/save rows.'); }
-    function addStoryRow() { showAdminToast('Story editor ready — connect Supabase to add/save rows.'); }
-    function addMediaRow() { showAdminToast('Media editor ready — connect Supabase to add/save rows.'); }
-    function addBearerRow() { showAdminToast('Office Bearer editor ready — connect Supabase to add/save rows.'); }
+    let progItems = [];
+    function renderProgramsEditor(items) {
+      progItems = items;
+      document.getElementById('programs-list').innerHTML = progItems.map((p, i) => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 prog-item" data-idx="${i}">
+          <div class="flex justify-between items-center">
+            <span class="font-heading font-bold text-sm text-brand-navy">Program #${i + 1}</span>
+            <button type="button" onclick="deleteProgram(${i})" class="text-xs font-bold text-red-600 hover:underline">Delete</button>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input type="text" class="p-title-en px-3 py-2 rounded-lg border border-slate-300 text-sm" value="${p.title_en || ''}" placeholder="Title (EN)" />
+            <input type="text" class="p-title-mr px-3 py-2 rounded-lg border border-slate-300 text-sm" value="${p.title_mr || ''}" placeholder="Title (मराठी)" />
+            <select class="p-cat px-3 py-2 rounded-lg border border-slate-300 text-sm">
+              <option ${p.category === 'Skill & Youth' ? 'selected' : ''}>Skill & Youth</option>
+              <option ${p.category === 'Education' ? 'selected' : ''}>Education</option>
+              <option ${p.category === 'Agriculture' ? 'selected' : ''}>Agriculture</option>
+              <option ${p.category === 'Health & Relief' ? 'selected' : ''}>Health & Relief</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <textarea rows="2" class="p-sum-en px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="Summary (EN)">${p.summary_en || ''}</textarea>
+            <textarea rows="2" class="p-sum-mr px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="Summary (मराठी)">${p.summary_mr || ''}</textarea>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadImage(this, 'prog-img-${i}')" class="text-xs" />
+            <input id="prog-img-${i}" type="hidden" value="${p.image_url || './images/women-skill.jpg'}" />
+          </div>
+        </div>
+      `).join('') + (progItems.length ? `<div class="flex justify-end"><button onclick="savePrograms()" class="px-6 py-2.5 rounded-full bg-brand-amber text-white font-bold text-sm">Save Programs</button></div>` : '<p class="text-xs text-slate-500">No custom programs in database yet. Click "+ Add Program" to add one.</p>');
+    }
+    function addProgramRow() {
+      progItems.push({ category: 'Skill & Youth', title_en: '', title_mr: '', summary_en: '', summary_mr: '', image_url: './images/women-skill.jpg' });
+      renderProgramsEditor(progItems);
+    }
+    function deleteProgram(i) {
+      if (!confirm('Confirm Delete this program?')) return;
+      progItems.splice(i, 1);
+      renderProgramsEditor(progItems);
+    }
+    async function savePrograms() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.prog-item')).map((el, i) => ({
+        sort_order: i + 1,
+        category: el.querySelector('.p-cat').value,
+        title_en: el.querySelector('.p-title-en').value,
+        title_mr: el.querySelector('.p-title-mr').value,
+        summary_en: el.querySelector('.p-sum-en').value,
+        summary_mr: el.querySelector('.p-sum-mr').value,
+        image_url: document.getElementById('prog-img-' + i).value
+      }));
+      await sb.from('programs').delete().neq('id', 0);
+      const { error } = rows.length ? await sb.from('programs').insert(rows) : { error: null };
+      showAdminToast(error ? 'Error: ' + error.message : 'Programs saved!');
+    }
+
+    let storyItems = [];
+    function renderStoriesEditor(items) {
+      storyItems = items;
+      document.getElementById('stories-list').innerHTML = storyItems.map((s, i) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 story-item">
+          <div class="flex justify-between"><span class="text-xs font-bold text-brand-navy">Story #${i + 1}</span><button type="button" onclick="if(confirm('Confirm Delete?')){storyItems.splice(${i},1);renderStoriesEditor(storyItems);}" class="text-xs text-red-600 font-bold">Delete</button></div>
+          <input type="text" class="s-mr w-full px-3 py-1.5 rounded border border-slate-300 text-sm" value="${s.quote_mr || ''}" placeholder="Quote (मराठी)" />
+          <input type="text" class="s-en w-full px-3 py-1.5 rounded border border-slate-300 text-sm" value="${s.quote_en || ''}" placeholder="Quote (English)" />
+          <input type="text" class="s-auth w-full px-3 py-1.5 rounded border border-slate-300 text-xs" value="${s.author || ''}" placeholder="Author / Role" />
+        </div>
+      `).join('') + (storyItems.length ? `<div class="flex justify-end"><button onclick="saveStories()" class="px-5 py-2 rounded-full bg-brand-amber text-white text-xs font-bold">Save Stories</button></div>` : '');
+    }
+    function addStoryRow() { storyItems.push({ quote_mr: '', quote_en: '', author: '' }); renderStoriesEditor(storyItems); }
+    async function saveStories() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.story-item')).map((el, i) => ({
+        sort_order: i + 1,
+        quote_mr: el.querySelector('.s-mr').value,
+        quote_en: el.querySelector('.s-en').value,
+        author: el.querySelector('.s-auth').value
+      }));
+      await sb.from('stories').delete().neq('id', 0);
+      const { error } = rows.length ? await sb.from('stories').insert(rows) : { error: null };
+      showAdminToast(error ? 'Error: ' + error.message : 'Stories saved!');
+    }
+
+    let mediaItems = [];
+    function renderMediaEditor(items) {
+      mediaItems = items;
+      document.getElementById('media-list').innerHTML = mediaItems.map((m, i) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 media-item">
+          <div class="flex justify-between"><span class="text-xs font-bold text-brand-navy">Media #${i + 1}</span><button type="button" onclick="if(confirm('Confirm Delete?')){mediaItems.splice(${i},1);renderMediaEditor(mediaItems);}" class="text-xs text-red-600 font-bold">Delete</button></div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" class="m-pub-en px-3 py-1.5 rounded border border-slate-300 text-sm" value="${m.publication_en || ''}" placeholder="Publication (e.g. Loksatta)" />
+            <input type="text" class="m-pub-mr px-3 py-1.5 rounded border border-slate-300 text-sm" value="${m.publication_mr || ''}" placeholder="प्रकाशन (उदा. लोकसत्ता)" />
+          </div>
+          <input type="text" class="m-title w-full px-3 py-1.5 rounded border border-slate-300 text-xs" value="${m.title || ''}" placeholder="Article Title (Optional)" />
+        </div>
+      `).join('') + (mediaItems.length ? `<div class="flex justify-end"><button onclick="saveMedia()" class="px-5 py-2 rounded-full bg-brand-amber text-white text-xs font-bold">Save Media</button></div>` : '');
+    }
+    function addMediaRow() { mediaItems.push({ publication_en: '', publication_mr: '', title: '' }); renderMediaEditor(mediaItems); }
+    async function saveMedia() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.media-item')).map((el, i) => ({
+        sort_order: i + 1,
+        publication_en: el.querySelector('.m-pub-en').value,
+        publication_mr: el.querySelector('.m-pub-mr').value,
+        title: el.querySelector('.m-title').value
+      }));
+      await sb.from('media_items').delete().neq('id', 0);
+      const { error } = rows.length ? await sb.from('media_items').insert(rows) : { error: null };
+      showAdminToast(error ? 'Error: ' + error.message : 'Media saved!');
+    }
+
+    let bearerItems = [];
+    function renderBearersEditor(items) {
+      bearerItems = items;
+      document.getElementById('bearers-list').innerHTML = bearerItems.map((b, i) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 bearer-item">
+          <div class="flex justify-between"><span class="text-xs font-bold text-brand-navy">Member #${i + 1}</span><button type="button" onclick="if(confirm('Confirm Delete?')){bearerItems.splice(${i},1);renderBearersEditor(bearerItems);}" class="text-xs text-red-600 font-bold">Delete</button></div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" class="b-name px-3 py-1.5 rounded border border-slate-300 text-sm" value="${b.name || ''}" placeholder="Full Name" />
+            <input type="text" class="b-desig px-3 py-1.5 rounded border border-slate-300 text-sm" value="${b.designation || ''}" placeholder="Designation (e.g. President)" />
+          </div>
+        </div>
+      `).join('') + (bearerItems.length ? `<div class="flex justify-end"><button onclick="saveBearers()" class="px-5 py-2 rounded-full bg-brand-amber text-white text-xs font-bold">Save Office Bearers</button></div>` : '');
+    }
+    function addBearerRow() { bearerItems.push({ name: '', designation: '' }); renderBearersEditor(bearerItems); }
+    async function saveBearers() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.bearer-item')).map((el, i) => ({
+        sort_order: i + 1,
+        name: el.querySelector('.b-name').value,
+        designation: el.querySelector('.b-desig').value
+      }));
+      await sb.from('office_bearers').delete().neq('id', 0);
+      const { error } = rows.length ? await sb.from('office_bearers').insert(rows) : { error: null };
+      showAdminToast(error ? 'Error: ' + error.message : 'Office Bearers saved!');
+    }
 
     checkSession();
   </script>
