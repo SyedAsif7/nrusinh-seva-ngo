@@ -61,4 +61,18 @@ Then open `http://localhost:8080` in your browser.
 
 This project is zero-dependency and deploys directly to **Vercel**, **Netlify**, or **Cloudflare Pages** from the `main` branch.
 
+---
+
+## 👨‍💻 Developer & Maintainer
+
+<p align="left">
+  <strong>Syed Asif</strong><br>
+  <em>Lead Developer & Full Stack Architect</em>
+</p>
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Syed_Asif-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/the-syed-asif)
+[![GitHub](https://img.shields.io/badge/GitHub-SyedAsif7-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SyedAsif7)
+
+---
+
 © 2026 Nrusinh Seva Pratishthan Parbhani. All rights reserved.
