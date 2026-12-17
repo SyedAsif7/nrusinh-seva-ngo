@@ -407,6 +407,56 @@
 
       const { data: reach } = await sb.from('reach_metrics').select('*').order('sort_order');
       renderReachEditor(reach && reach.length ? reach : DEFAULT_CMS_DATA.reach_metrics);
+
+      const { data: hero } = await sb.from('hero_slides').select('*').order('sort_order');
+      renderHeroEditor(hero && hero.length ? hero : DEFAULT_CMS_DATA.hero_slides);
+    }
+
+    function renderHeroEditor(slides) {
+      document.getElementById('hero-list').innerHTML = slides.map((s, idx) => `
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 hero-item" data-id="${s.id}">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading font-bold text-sm text-brand-navy">Slide ${idx + 1}</h3>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+              <input type="checkbox" class="h-active rounded text-brand-green" ${s.is_active !== false ? 'checked' : ''} />
+              <span>Active</span>
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 items-center">
+            <img id="prev-hero-${s.id}" src="${s.image_url}" onerror="this.onerror=null;this.src='${s.fallback_url || ''}'" alt="Slide ${idx + 1}" class="w-full aspect-video object-cover rounded-xl border border-slate-200 bg-slate-100" />
+            <div class="sm:col-span-2 space-y-2">
+              <label class="block text-xs font-bold text-slate-700">Slide Image (Recommended 16:9, max 2 MB)</label>
+              <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadImage(this, 'hero-img-${s.id}', 'prev-hero-${s.id}')" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-amber file:text-white hover:file:bg-brand-amberDark" />
+              <input id="hero-img-${s.id}" type="hidden" value="${s.image_url}" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold mb-1">Title (English)</label><input type="text" class="h-title-en w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" value="${s.title_en || ''}" /></div>
+            <div><label class="block text-xs font-bold mb-1">Title (मराठी)</label><input type="text" class="h-title-mr w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" value="${s.title_mr || ''}" /></div>
+            <div><label class="block text-xs font-bold mb-1">Subtitle (English)</label><textarea rows="2" class="h-sub-en w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">${s.subtitle_en || ''}</textarea></div>
+            <div><label class="block text-xs font-bold mb-1">Subtitle (मराठी)</label><textarea rows="2" class="h-sub-mr w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">${s.subtitle_mr || ''}</textarea></div>
+          </div>
+        </div>
+      `).join('') + `
+        <div class="flex justify-end">
+          <button onclick="saveHero()" class="px-6 py-2.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm shadow-sm">Save Hero Slides</button>
+        </div>`;
+    }
+
+    async function saveHero() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.hero-item')).map((el, i) => ({
+        id: parseInt(el.dataset.id, 10),
+        sort_order: i + 1,
+        is_active: el.querySelector('.h-active').checked,
+        image_url: document.getElementById('hero-img-' + el.dataset.id).value,
+        title_en: el.querySelector('.h-title-en').value,
+        title_mr: el.querySelector('.h-title-mr').value,
+        subtitle_en: el.querySelector('.h-sub-en').value,
+        subtitle_mr: el.querySelector('.h-sub-mr').value
+      }));
+      const { error } = await sb.from('hero_slides').upsert(rows);
+      showAdminToast(error ? 'Error: ' + error.message : 'Hero slides saved!');
     }
 
     async function saveSettings() {
