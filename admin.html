@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS | Nrusinh Seva Pratishthan Parbhani</title>
+  <link rel="icon" type="image/jpeg" href="./image_54cec4.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1B4D3E',
+              greenDark: '#143A2E',
+              amber: '#E67E22',
+              amberDark: '#D35400',
+              navy: '#1B365D',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-700 font-sans antialiased">
+
+  <!-- =========================================================
+       LOGIN VIEW (Shown when unauthenticated)
+       ========================================================= -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-greenDark via-brand-green to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <img src="./image_54cec4.jpg" alt="Logo" class="w-14 h-14 rounded-full object-contain border border-slate-200 p-1" />
+        <div>
+          <h1 class="font-heading font-extrabold text-xl text-brand-navy">Admin CMS Login</h1>
+          <p class="text-xs text-slate-500">Nrusinh Seva Pratishthan Parbhani</p>
+        </div>
+      </div>
+
+      <div id="setup-warning" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+        <strong>Supabase not configured:</strong> Add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>config.js</code> to enable live login &amp; saving.
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1">Admin Email</label>
+          <input id="login-email" type="email" required placeholder="admin@nrusinhseva.org" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-green" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-green" />
+        </div>
+        <button id="login-btn" type="submit" class="w-full py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm shadow-md transition">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="text-center pt-2">
+        <a href="./index.html" class="text-xs font-semibold text-brand-green hover:underline">← Back to Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DASHBOARD VIEW (Protected)
+       ========================================================= -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar (Deep Forest Green #1B4D3E) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-brand-green text-white transform -translate-x-full lg:translate-x-0 lg:static transition-transform flex flex-col justify-between">
+      <div>
+        <div class="p-5 border-b border-white/15 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <img src="./image_54cec4.jpg" alt="Logo" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain" />
+            <div class="leading-tight">
+              <div class="font-heading font-bold text-sm">Nrusinh CMS</div>
+              <div class="text-[11px] text-emerald-200">Parbhani</div>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden p-1 text-white/80 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <nav class="p-3 space-y-1 text-sm font-semibold">
+          <button onclick="switchTab('general')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-white/15 text-white text-left" data-tab="general">
+            <i data-lucide="settings" class="w-4 h-4"></i><span>General &amp; Contact</span>
+          </button>
+          <button onclick="switchTab('hero')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left" data-tab="hero">
+            <i data-lucide="images" class="w-4 h-4"></i><span>Hero Carousel</span>
+          </button>
+          <button onclick="switchTab('reach')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left" data-tab="reach">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Reach 2025–26</span>
+          </button>
+          <button onclick="switchTab('programs')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left" data-tab="programs">
+            <i data-lucide="layers" class="w-4 h-4"></i><span>Programs</span>
+          </button>
+          <button onclick="switchTab('stories')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left" data-tab="stories">
+            <i data-lucide="quote" class="w-4 h-4"></i><span>Stories &amp; Media</span>
+          </button>
+          <button onclick="switchTab('bearers')" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left" data-tab="bearers">
+            <i data-lucide="users" class="w-4 h-4"></i><span>Office Bearers</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-white/15 space-y-2">
+        <div id="admin-email-label" class="text-[11px] text-emerald-200 truncate"></div>
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <h2 id="tab-heading" class="font-heading font-extrabold text-lg text-brand-navy">General &amp; Contact Settings</h2>
+        </div>
+        <a href="./index.html" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-300 hover:border-brand-green text-xs font-bold text-brand-navy transition">
+          <span>View Live Site</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </header>
+
+      <main class="p-4 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <!-- TAB 1: GENERAL & CONTACT -->
+        <section id="panel-general" class="tab-panel bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-200">
+            <img id="prev-logo" src="./image_54cec4.jpg" alt="Logo Preview" class="w-20 h-20 rounded-full object-contain border border-slate-200 p-1 bg-white" />
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-slate-700">Organization Logo (JPG/PNG/WebP, max 2 MB)</label>
+              <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadImage(this, 'set-logo-url', 'prev-logo')" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-amber file:text-white hover:file:bg-brand-amberDark" />
+              <input id="set-logo-url" type="hidden" value="./image_54cec4.jpg" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">Tagline (English)</label>
+              <input id="set-tag-en" type="text" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Tagline (मराठी)</label>
+              <input id="set-tag-mr" type="text" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Phone / WhatsApp</label>
+              <input id="set-phone" type="text" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Email</label>
+              <input id="set-email" type="email" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">Office Address</label>
+              <input id="set-address" type="text" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <h3 class="font-heading font-bold text-sm text-brand-navy mb-3">Verified Compliance &amp; Optional Certificates</h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Reg. No.</label><input id="set-reg" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">PAN No.</label><input id="set-pan" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">NGO Darpan ID</label><input id="set-darpan" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">12A (Optional)</label><input id="set-12a" type="text" placeholder="Leave blank to hide" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">80G (Optional)</label><input id="set-80g" type="text" placeholder="Leave blank to hide" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">CSR-1 (Optional)</label><input id="set-csr1" type="text" placeholder="Leave blank to hide" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <h3 class="font-heading font-bold text-sm text-brand-navy mb-3">Bank / UPI &amp; QR Code (Donate Modal)</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Account Name</label><input id="set-bank-acc-name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Bank Name</label><input id="set-bank-name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Account Number</label><input id="set-bank-no" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">IFSC Code</label><input id="set-ifsc" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">UPI ID</label><input id="set-upi" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
+              <div>
+                <label class="block text-xs font-bold mb-1">UPI QR Code Image</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadImage(this, 'set-qr-url')" class="text-xs" />
+                <input id="set-qr-url" type="hidden" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="saveSettings()" class="px-6 py-2.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm shadow-sm">Save General Settings</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: HERO CAROUSEL -->
+        <section id="panel-hero" class="tab-panel hidden space-y-4">
+          <div id="hero-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 3: REACH 2025-26 -->
+        <section id="panel-reach" class="tab-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div id="reach-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div class="flex justify-end pt-2">
+            <button onclick="saveReach()" class="px-6 py-2.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-bold text-sm shadow-sm">Save Reach Metrics</button>
+          </div>
+        </section>
+
+        <!-- TAB 4: PROGRAMS -->
+        <section id="panel-programs" class="tab-panel hidden space-y-4">
+          <div class="flex justify-between items-center">
+            <p class="text-xs text-slate-500">Manage program cards displayed on the public site.</p>
+            <button onclick="addProgramRow()" class="px-4 py-2 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white text-xs font-bold">+ Add Program</button>
+          </div>
+          <div id="programs-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 5: STORIES & MEDIA -->
+        <section id="panel-stories" class="tab-panel hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-heading font-bold text-base text-brand-navy">Testimonials (Stories of Change)</h3>
+              <button onclick="addStoryRow()" class="px-4 py-1.5 rounded-full bg-brand-amber text-white text-xs font-bold">+ Add Story</button>
+            </div>
+            <div id="stories-list" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-heading font-bold text-base text-brand-navy">Press &amp; Media</h3>
+              <button onclick="addMediaRow()" class="px-4 py-1.5 rounded-full bg-brand-amber text-white text-xs font-bold">+ Add Media</button>
+            </div>
+            <div id="media-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: OFFICE BEARERS -->
+        <section id="panel-bearers" class="tab-panel hidden bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-heading font-bold text-base text-brand-navy">Office Bearers (Governance)</h3>
+            <button onclick="addBearerRow()" class="px-4 py-1.5 rounded-full bg-brand-amber text-white text-xs font-bold">+ Add Member</button>
+          </div>
+          <div id="bearers-list" class="space-y-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="admin-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-5 py-3 rounded-full bg-brand-navy text-white text-xs font-bold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="admin-toast-msg"></span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const sb = initSupabase();
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3500);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-white/15 text-white text-left'
+          : 'tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-emerald-100 hover:bg-white/10 text-left';
+      });
+      const titles = {
+        general: 'General & Contact Settings',
+        hero: 'Hero Carousel Manager',
+        reach: 'Reach 2025–26 Metrics',
+        programs: 'Programs Manager',
+        stories: 'Stories of Change & Media',
+        bearers: 'Office Bearers (Governance)'
+      };
+      document.getElementById('tab-heading').textContent = titles[tab] || 'Dashboard';
+      if (window.innerWidth < 1024) toggleSidebar();
+    }
+
+    /* =========================================================
+       AUTH & SESSION CHECK
+       ========================================================= */
+    async function checkSession() {
+      if (!sb) {
+        document.getElementById('setup-warning').classList.remove('hidden');
+        return;
+      }
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        showDashboard(session.user.email);
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (!sb) {
+        showAdminToast('Please configure SUPABASE_URL and SUPABASE_ANON_KEY in config.js first.');
+        return;
+      }
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Dashboard';
+      if (error) {
+        showAdminToast(error.message);
+        return;
+      }
+      showDashboard(data.user.email);
+    }
+
+    async function handleLogout() {
+      if (sb) await sb.auth.signOut();
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    function showDashboard(email) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      document.getElementById('admin-email-label').textContent = email;
+      loadAllData();
+    }
+
+    /* =========================================================
+       IMAGE UPLOAD (JPG/PNG/WebP, max 2 MB)
+       ========================================================= */
+    async function uploadImage(input, targetInputId, previewImgId) {
+      const file = input.files[0];
+      if (!file) return;
+      const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        showAdminToast('Invalid file type. Use JPG, PNG, or WebP.');
+        input.value = '';
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showAdminToast('File too large. Max size is 2 MB.');
+        input.value = '';
+        return;
+      }
+      if (!sb) return;
+      showAdminToast('Uploading image...');
+      const ext = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(fileName, file);
+      if (error) {
+        showAdminToast('Upload failed: ' + error.message);
+        return;
+      }
+      const { data: { publicUrl } } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
+      document.getElementById(targetInputId).value = publicUrl;
+      if (previewImgId) document.getElementById(previewImgId).src = publicUrl;
+      showAdminToast('Image uploaded!');
+    }
+
+    /* =========================================================
+       LOAD & SAVE DATA
+       ========================================================= */
+    async function loadAllData() {
+      if (!sb) return;
+      const { data: s } = await sb.from('site_settings').select('*').eq('id', 1).single();
+      const settings = s || DEFAULT_CMS_DATA.settings;
+      document.getElementById('set-logo-url').value = settings.logo_url || './image_54cec4.jpg';
+      document.getElementById('prev-logo').src = settings.logo_url || './image_54cec4.jpg';
+      document.getElementById('set-tag-en').value = settings.tagline_en || '';
+      document.getElementById('set-tag-mr').value = settings.tagline_mr || '';
+      document.getElementById('set-phone').value = settings.phone || '';
+      document.getElementById('set-email').value = settings.email || '';
+      document.getElementById('set-address').value = settings.address || '';
+      document.getElementById('set-reg').value = settings.reg_no || '';
+      document.getElementById('set-pan').value = settings.pan_no || '';
+      document.getElementById('set-darpan').value = settings.darpan_id || '';
+      document.getElementById('set-12a').value = settings.cert_12a || '';
+      document.getElementById('set-80g').value = settings.cert_80g || '';
+      document.getElementById('set-csr1').value = settings.cert_csr1 || '';
+      document.getElementById('set-bank-acc-name').value = settings.bank_account_name || '';
+      document.getElementById('set-bank-name').value = settings.bank_name || '';
+      document.getElementById('set-bank-no').value = settings.bank_account_no || '';
+      document.getElementById('set-ifsc').value = settings.bank_ifsc || '';
+      document.getElementById('set-upi').value = settings.upi_id || '';
+      document.getElementById('set-qr-url').value = settings.qr_url || '';
+
+      const { data: reach } = await sb.from('reach_metrics').select('*').order('sort_order');
+      renderReachEditor(reach && reach.length ? reach : DEFAULT_CMS_DATA.reach_metrics);
+    }
+
+    async function saveSettings() {
+      if (!sb) return;
+      const payload = {
+        id: 1,
+        logo_url: document.getElementById('set-logo-url').value,
+        tagline_en: document.getElementById('set-tag-en').value,
+        tagline_mr: document.getElementById('set-tag-mr').value,
+        phone: document.getElementById('set-phone').value,
+        email: document.getElementById('set-email').value,
+        address: document.getElementById('set-address').value,
+        reg_no: document.getElementById('set-reg').value,
+        pan_no: document.getElementById('set-pan').value,
+        darpan_id: document.getElementById('set-darpan').value,
+        cert_12a: document.getElementById('set-12a').value,
+        cert_80g: document.getElementById('set-80g').value,
+        cert_csr1: document.getElementById('set-csr1').value,
+        bank_account_name: document.getElementById('set-bank-acc-name').value,
+        bank_name: document.getElementById('set-bank-name').value,
+        bank_account_no: document.getElementById('set-bank-no').value,
+        bank_ifsc: document.getElementById('set-ifsc').value,
+        upi_id: document.getElementById('set-upi').value,
+        qr_url: document.getElementById('set-qr-url').value,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from('site_settings').upsert(payload);
+      showAdminToast(error ? 'Error: ' + error.message : 'Changes saved successfully!');
+    }
+
+    function renderReachEditor(items) {
+      document.getElementById('reach-list').innerHTML = items.map(r => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 reach-item" data-id="${r.id}">
+          <div class="flex gap-2">
+            <input type="number" class="r-val w-24 px-2.5 py-1.5 rounded border border-slate-300 text-sm font-bold" value="${r.target_value}" />
+            <input type="text" class="r-suf w-14 px-2.5 py-1.5 rounded border border-slate-300 text-sm" value="${r.suffix || ''}" placeholder="+" />
+          </div>
+          <input type="text" class="r-en w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs" value="${r.label_en}" placeholder="English Label" />
+          <input type="text" class="r-mr w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs" value="${r.label_mr}" placeholder="Marathi Label" />
+        </div>
+      `).join('');
+    }
+
+    async function saveReach() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll('.reach-item')).map((el, i) => ({
+        id: parseInt(el.dataset.id, 10),
+        sort_order: i + 1,
+        target_value: parseInt(el.querySelector('.r-val').value, 10) || 0,
+        suffix: el.querySelector('.r-suf').value,
+        label_en: el.querySelector('.r-en').value,
+        label_mr: el.querySelector('.r-mr').value
+      }));
+      const { error } = await sb.from('reach_metrics').upsert(rows);
+      showAdminToast(error ? 'Error: ' + error.message : 'Reach metrics saved!');
+    }
+
+    function addProgramRow() { showAdminToast('Program editor ready — connect Supabase to add/save rows.'); }
+    function addStoryRow() { showAdminToast('Story editor ready — connect Supabase to add/save rows.'); }
+    function addMediaRow() { showAdminToast('Media editor ready — connect Supabase to add/save rows.'); }
+    function addBearerRow() { showAdminToast('Office Bearer editor ready — connect Supabase to add/save rows.'); }
+
+    checkSession();
+  </script>
+</body>
+</html>

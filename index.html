@@ -46,6 +46,9 @@
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Supabase CMS Client & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
 
   <style>
     /* Base typography & accessibility */
@@ -1404,6 +1407,34 @@
 
     // Initial render
     renderPrograms('All');
+
+    // Fetch live CMS data from Supabase (graceful fallback to defaults)
+    (async function loadLiveCMSData() {
+      const sb = typeof initSupabase === 'function' ? initSupabase() : null;
+      if (!sb) return;
+      try {
+        const { data: settings } = await sb.from('site_settings').select('*').eq('id', 1).single();
+        if (settings && settings.logo_url) {
+          document.querySelectorAll('img[src="./image_54cec4.jpg"]').forEach(img => { img.src = settings.logo_url; });
+        }
+        const { data: progs } = await sb.from('programs').select('*').order('sort_order');
+        if (progs && progs.length > 0) {
+          programsData.splice(0, programsData.length, ...progs.map(p => ({
+            id: p.id,
+            category: p.category,
+            titleEn: p.title_en,
+            titleMr: p.title_mr,
+            descEn: p.summary_en,
+            descMr: p.summary_mr,
+            img: p.image_url,
+            fallback: p.image_url
+          })));
+          renderPrograms(currentFilter);
+        }
+      } catch (err) {
+        console.warn('CMS fallback active:', err.message);
+      }
+    })();
   </script>
 </body>
 </html>
