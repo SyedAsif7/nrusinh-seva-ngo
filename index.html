@@ -987,21 +987,25 @@
     let currentLang = 'en';
     let currentFilter = 'All';
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
     function renderPrograms(filter = 'All') {
       currentFilter = filter;
       const grid = document.getElementById('programs-grid');
       const items = filter === 'All' ? programsData : programsData.filter(p => p.category === filter);
 
       grid.innerHTML = items.map((p, idx) => `
-        <article onclick="openProgramModal(${p.id})" class="group cursor-pointer h-full bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all flex flex-col reveal visible" style="transition-delay: ${idx * 80}ms;">
+        <article onclick="openProgramModal(${Number(p.id)})" class="group cursor-pointer h-full bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all flex flex-col reveal visible" style="transition-delay: ${idx * 80}ms;">
           <div class="aspect-[16/10] overflow-hidden relative bg-slate-200">
-            <img src="${p.img}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.titleEn}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-green text-[11px] font-bold shadow-xs">${p.category}</span>
+            <img src="${escapeHtml(p.img)}" onerror="this.onerror=null;this.src='${escapeHtml(p.fallback)}'" alt="${escapeHtml(p.titleEn)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-green text-[11px] font-bold shadow-xs">${escapeHtml(p.category)}</span>
           </div>
           <div class="p-6 flex-1 flex flex-col">
             <div>
-              <h3 class="font-heading font-bold text-lg text-brand-navy group-hover:text-brand-green transition-colors mb-2">${currentLang === 'mr' ? p.titleMr : p.titleEn}</h3>
-              <p class="text-sm text-slate-600 line-clamp-3">${currentLang === 'mr' ? p.descMr : p.descEn}</p>
+              <h3 class="font-heading font-bold text-lg text-brand-navy group-hover:text-brand-green transition-colors mb-2">${escapeHtml(currentLang === 'mr' ? p.titleMr : p.titleEn)}</h3>
+              <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(currentLang === 'mr' ? p.descMr : p.descEn)}</p>
             </div>
             <div class="mt-auto pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-brand-amber">
               <span>${currentLang === 'mr' ? 'अधिक वाचा' : 'Read More'}</span>
